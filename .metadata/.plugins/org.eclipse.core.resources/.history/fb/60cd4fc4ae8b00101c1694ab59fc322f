@@ -1,0 +1,137 @@
+package assignment;
+
+import java.io.IOException;
+
+// TODO: Auto-generated Javadoc
+/**
+ * The Class TextProcessorController.
+ */
+public class TextProcessorController {
+
+	/** The menu view. */
+	private TextProcessorMenu menuView;
+
+	/** The text processor service. */
+	private TextProcessorService textProcessorService;
+
+	/** The text input. */
+	private String textInput;
+	
+	/** The menu input. */
+	private int menuInput;
+	
+	/** The continue flag. */
+	private String continueFlag;
+
+	/**
+	 * Instantiates a new text processor controller.
+	 *
+	 * @param menuView the menu view
+	 * @param textProcessorService the text processor service
+	 */
+	public TextProcessorController(TextProcessorMenu menuView, TextProcessorService textProcessorService) {
+		this.menuView = menuView;
+		this.textProcessorService = textProcessorService;
+	}
+
+	/**
+	 * Handle main process.
+	 */
+	public void handleMainProcess() {
+		try {
+			while (true) {
+				this.handleTextInput();
+				this.handleMenuInput();
+				this.handleContinueInput();
+				if (!this.continueFlag.equals("#")) {
+					break;
+				}
+				this.textInput = "";
+			}
+		} catch (IOException e) {
+			e.printStackTrace();
+			this.menuView.displayErrorMessage("Error reading input.");
+		} catch (NumberFormatException e) {
+			e.printStackTrace();
+			this.menuView.displayErrorMessage("Please select a valid menu number.");
+		} finally {
+			try {
+				TextInputReader.getInstance().closeReader();
+			} catch (IOException e) {
+				e.printStackTrace();
+				this.menuView.displayErrorMessage("Error closing reader.");
+			}
+		}
+
+	}
+
+	/**
+	 * Handle text input.
+	 *
+	 * @throws IOException Signals that an I/O exception has occurred.
+	 */
+	public void handleTextInput() throws IOException {
+		this.menuView.promptInputText();
+		this.textInput = TextInputReader.getInstance().readText();
+
+	}
+
+	/**
+	 * Handle menu input.
+	 *
+	 * @throws NumberFormatException the number format exception
+	 * @throws IOException Signals that an I/O exception has occurred.
+	 */
+	public void handleMenuInput() throws NumberFormatException, IOException {
+
+		while (true) {
+		this.menuView.displayMenu();
+		this.menuInput = TextInputReader.getInstance().readInt();
+
+		String inputCharacter;
+
+		switch (this.menuInput) {
+		case 1:
+			this.menuView.displayMessage(
+					"Number of characters: " + this.textProcessorService.getCharacterCount(this.textInput));
+			break;
+		case 2:
+			this.menuView.displayMessage("Number of word: " + this.textProcessorService.getWordCount(this.textInput));
+			break;
+		case 3:
+			System.out.println(this.textProcessorService.getMostCommonCharacter(this.textInput));
+			break;
+		case 4:
+			this.menuView.promptInputCharacter();
+			inputCharacter = TextInputReader.getInstance().readText();
+			System.out.println(this.textProcessorService.getCharacterFrequency(this.textInput, inputCharacter));
+			break;
+		case 5:
+			this.menuView.promptInputWord();
+			inputCharacter = TextInputReader.getInstance().readText();
+			System.out.println(this.textProcessorService.getWordFrequency(this.textInput, inputCharacter));
+			break;
+		case 6:
+			System.out.println(this.textProcessorService.getUniqueWords(this.textInput));
+			break;
+		case 7:
+			return;
+		default:
+			throw new NumberFormatException();
+		}
+
+		}
+	}
+
+	/**
+	 * Handle continue input.
+	 *
+	 * @throws IOException Signals that an I/O exception has occurred.
+	 */
+	public void handleContinueInput() throws IOException {
+
+		this.menuView.displayContinueMessage();
+		this.continueFlag = TextInputReader.getInstance().readText();
+	}
+
+}

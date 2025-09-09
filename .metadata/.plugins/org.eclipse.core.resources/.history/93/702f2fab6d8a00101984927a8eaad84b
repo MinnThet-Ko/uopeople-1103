@@ -1,0 +1,11 @@
+package assignment;
+
+public interface TextProcessor {
+	
+	public int getCharacterCount(String inputText);
+	public int getWordCount(String inputText);
+	public String getMostCommonCharacter(String inputText);
+	public int getCharacterFrequency(String inputText);
+	
+
+}

@@ -1,0 +1,14 @@
+package assignment;
+
+public class TextProcessorView extends MenuView{
+	
+	@Override
+	public void displayMenu() {
+		System.out.println("Choose an operation");
+		System.out.println("1. Count characters");
+		System.out.println("2. Count words");
+		System.out.println("3. Get most common character");
+		System.out.println(@));
+	}
+
+}

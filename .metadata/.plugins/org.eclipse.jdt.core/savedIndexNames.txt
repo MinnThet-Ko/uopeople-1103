@@ -1,0 +1,4 @@
+INDEX VERSION 1.131+D:\Academics\University Of The People\September 2025\CS1103\Workplace\.metadata\.plugins\org.eclipse.jdt.core
+1865797976.index
+3043007399.index
+77579400.index

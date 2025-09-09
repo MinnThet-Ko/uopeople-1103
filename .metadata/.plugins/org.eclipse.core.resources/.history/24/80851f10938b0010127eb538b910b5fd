@@ -1,0 +1,32 @@
+/*
+ * 
+ */
+package assignment;
+
+// TODO: Auto-generated Javadoc
+/**
+ * The Class MenuView.
+ */
+public abstract class MenuView {
+
+	/**
+	 * Display continue message.
+	 */
+	public void displayContinueMessage() {
+		System.out.println("Enter # to continue - ");
+	}
+
+	public void displayErrorMessage(String message) {
+		System.out.println(message);
+	}
+
+	public void displayMessage(String message) {
+		System.out.println(message);
+	}
+
+	/**
+	 * Display menu.
+	 */
+	public abstract void displayMenu();
+
+}

@@ -1,0 +1,97 @@
+package assignment;
+
+import java.io.IOException;
+
+public class TextProcessorController {
+
+	private TextProcessorMenu menuView;
+
+	private TextProcessorService textProcessorService;
+
+	private String textInput;
+	private int menuInput;
+	private String continueFlag;
+
+	public TextProcessorController(TextProcessorMenu menuView, TextProcessorService textProcessorService) {
+		this.menuView = menuView;
+		this.textProcessorService = textProcessorService;
+	}
+
+	public void handleMainProcess() {
+		try {
+			while (true) {
+				this.handleTextInput();
+				this.handleMenuInput();
+				this.handleContinueInput();
+				if (!this.continueFlag.equals("#")) {
+					break;
+				}
+				this.textInput = "";
+			}
+		} catch (IOException e) {
+			e.printStackTrace();
+			this.menuView.displayErrorMessage("Error reading input.");
+		} catch (NumberFormatException e) {
+			e.printStackTrace();
+			this.menuView.displayErrorMessage("Please select a valid menu number.");
+		} finally {
+			try {
+				TextInputReader.getInstance().closeReader();
+			} catch (IOException e) {
+				e.printStackTrace();
+				this.menuView.displayErrorMessage("Error closing reader.");
+			}
+		}
+
+	}
+
+	public void handleTextInput() throws IOException {
+		this.menuView.promptInputText();
+		this.textInput = TextInputReader.getInstance().readText();
+
+	}
+
+	public void handleMenuInput() throws NumberFormatException, IOException {
+
+		this.menuView.displayMenu();
+		this.menuInput = TextInputReader.getInstance().readInt();
+
+		String inputCharacter;
+
+		switch (this.menuInput) {
+		case 1:
+			this.menuView.displayMessage(
+					"Number of characters: " + this.textProcessorService.getCharacterCount(this.textInput));
+			break;
+		case 2:
+			this.menuView.displayMessage("Number of word: " + this.textProcessorService.getWordCount(this.textInput));
+			break;
+		case 3:
+			this.menuView.promptInputCharacter();
+			inputCharacter = TextInputReader.getInstance().readText();
+			System.out.println(this.textProcessorService.getMostCommonCharacter(this.textInput));
+			break;
+		case 4:
+			this.menuView.promptInputCharacter();
+			inputCharacter = TextInputReader.getInstance().readText();
+			System.out.println(this.textProcessorService.getCharacterFrequency(this.textInput, inputCharacter));
+			break;
+		case 5:
+			this.menuView.promptInputWord();
+			inputCharacter = TextInputReader.getInstance().readText();
+			System.out.println(this.textProcessorService.getWordFrequency(this.textInput, inputCharacter));
+			break;
+
+		default:
+			throw new NumberFormatException();
+		}
+
+	}
+
+	public void handleContinueInput() throws IOException {
+
+		this.menuView.displayContinueMessage();
+		this.continueFlag = TextInputReader.getInstance().readText();
+	}
+
+}

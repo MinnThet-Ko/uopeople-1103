@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;Week 1 Discussion&apos; to &apos;Week 1&apos;" description="Rename resource &apos;Week 1 Discussion&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="/Week 1 Discussion" name="Week 1" stamp="1757080445793" updateReferences="true"/>
+</session>

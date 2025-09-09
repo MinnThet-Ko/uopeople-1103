@@ -1,0 +1,10 @@
+package assignment;
+
+public abstract class MenuView {
+	public void displayContinueMessage() {
+		System.out.println("Enter # to continue - ");
+	}
+	public abstract void displayMenu();
+	
+
+}

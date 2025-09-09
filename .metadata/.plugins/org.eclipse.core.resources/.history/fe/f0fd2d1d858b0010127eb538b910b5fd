@@ -1,0 +1,93 @@
+package assignment;
+
+import java.io.IOException;
+
+public class TextProcessorController {
+
+	private TextProcessorMenu menuView;
+
+	private TextProcessorService textProcessorService;
+
+	private String textInput;
+	private int menuInput;
+	private String continueFlag;
+
+	public TextProcessorController(TextProcessorMenu menuView, TextProcessorService textProcessorService) {
+		this.menuView = menuView;
+		this.textProcessorService = textProcessorService;
+	}
+
+	public void handleMainProcess() {
+		try {
+			while (true) {
+				this.handleTextInput();
+				this.handleMenuInput();
+				this.handleContinueInput();
+				if (!this.continueFlag.equals("#")) {
+					break;
+				}
+			}
+		} catch (IOException e) {
+			e.printStackTrace();
+			this.menuView.displayErrorMessage("Error reading input.");
+		} catch (NumberFormatException e) {
+			e.printStackTrace();
+			this.menuView.displayErrorMessage("Please select a valid menu number.");
+		} finally {
+			try {
+				TextInputReader.getInstance().closeReader();
+			} catch (IOException e) {
+				e.printStackTrace();
+				this.menuView.displayErrorMessage("Error closing reader.");
+			}
+		}
+
+	}
+
+	public void handleTextInput() throws IOException {
+		this.menuView.promptInputText();
+		this.textInput = TextInputReader.getInstance().readText();
+
+	}
+
+	public void handleMenuInput() throws NumberFormatException, IOException {
+
+		this.menuView.displayMenu();
+		this.menuInput = TextInputReader.getInstance().readInt();
+
+		// A guard condition for checking invalid menu number
+		if (this.menuInput > 5 || this.menuInput < 1) {
+			throw new NumberFormatException();
+		}
+
+		switch (this.menuInput) {
+		case 1:
+			this.textProcessorService.getCharacterCount(this.textInput);
+			this.menuView.displayMessage("Number of characters: " + this.textInput);
+			break;
+		case 2:
+
+			break;
+		case 3:
+
+			break;
+		case 4:
+
+			break;
+		case 5:
+
+			break;
+
+		default:
+			break;
+		}
+
+	}
+
+	public void handleContinueInput() throws IOException {
+
+		this.menuView.displayContinueMessage();
+		this.continueFlag = TextInputReader.getInstance().readText();
+	}
+
+}

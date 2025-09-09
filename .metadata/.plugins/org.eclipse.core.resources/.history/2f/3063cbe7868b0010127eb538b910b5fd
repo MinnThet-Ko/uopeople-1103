@@ -1,0 +1,13 @@
+package assignment;
+
+public class TextProcessorMain {
+
+	public static void main(String[] args) {
+		TextProcessorMenu menu = new TextProcessorMenu();
+		TextProcessorService service = new TextProcessorServiceImpl();
+		TextProcessorController controller = new TextProcessorController(menu, service);
+		controller.handleMainProcess();
+
+	}
+
+}

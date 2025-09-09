@@ -1,0 +1,12 @@
+package discussion;
+
+import java.io.BufferedReader;
+
+public class WeekOneDiscussion {
+
+	public static void main(String[] args) {
+		BufferedReader reader = new BufferedReader(System.in);
+
+	}
+
+}

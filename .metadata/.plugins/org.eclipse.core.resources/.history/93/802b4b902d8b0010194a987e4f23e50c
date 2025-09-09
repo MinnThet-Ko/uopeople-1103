@@ -1,0 +1,11 @@
+package assignment;
+
+public class TextProcessorMain {
+
+	public static void main(String[] args) {
+		TextProcessorMenu menu = new TextProcessorMenu();
+		TextProcessorService textProcessorService = new TextProcessorServiceImpl();
+
+	}
+
+}

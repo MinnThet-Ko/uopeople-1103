@@ -1,0 +1,50 @@
+package assignment;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+public class TextInputReader {
+	
+	private BufferedReader reader;
+	
+	private static TextInputReader uniqueInstance;
+	
+	private TextInputReader() {
+		this.reader = new BufferedReader(new InputStreamReader(System.in));
+	}
+	
+	public static synchronized TextInputReader getInstance() {
+		if( uniqueInstance == null) {
+			uniqueInstance = new TextInputReader();
+		}
+		return uniqueInstance;
+	}
+	
+	public String readText() throws IOException {
+		return this.reader.readLine();
+	}
+	
+	
+	// Fix here to read line
+	public String readMultiLine() throws IOException {
+		StringBuilder stringBuilder = new StringBuilder();
+		String line = this.reader.readLine();
+		while(line != null || !line.isEmpty()) {
+			stringBuilder.append(line);
+			stringBuilder.append("/n");
+			line = this.reader.readLine();
+		}
+		return stringBuilder.toString().strip();
+	}
+	
+	public int readInt() throws NumberFormatException, IOException {
+		return Integer.parseInt(this.reader.readLine());
+	}
+	public void closeReader() throws IOException {
+		this.reader.close();
+	}
+	
+	
+
+}

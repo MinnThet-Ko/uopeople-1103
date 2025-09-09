@@ -1,0 +1,69 @@
+/*
+ * 
+ */
+package assignment;
+
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+public class TextProcessorServiceImpl implements TextProcessorService{
+	private StringBuilder stringBuilder = new StringBuilder();
+	
+	
+
+	@Override
+	public int getCharacterCount(String inputText) {
+		this.stringBuilder.append(inputText);
+		return this.stringBuilder.length();
+	}
+
+	@Override
+	public int getWordCount(String inputText) {
+		this.stringBuilder.append(inputText);
+		return this.stringBuilder.toString().split(" ").length;
+	}
+
+	@Override
+	public String getMostCommonCharacter(String inputText) {
+		
+		this.stringBuilder.append(inputText);
+		
+		// Remove whitespaces and periods in the text.
+		String refinedString =inputText.replaceAll(" ", "").replaceAll(".", "").trim().toLowerCase();
+		
+		// Count the occurance of every character in the input text.
+		HashMap<Character, Integer> characterCountMap = new HashMap<Character, Integer>();
+		for(Character c:refinedString.toCharArray()) {
+			
+		}
+		
+		return null;
+	}
+
+	@Override
+	public int getCharacterFrequency(String inputText, String targetCharacter) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public int getWordFrequency(String inputText, String targetWord) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public int getUniqueWords(String inputText) {
+		List<String> wordList = Arrays.asList(inputText.split(" "));
+		wordList = wordList.stream().map(word -> word.strip().replace(".", "")).toList();
+		Set<String> uniqueWords = new HashSet<String>(wordList);
+		return uniqueWords.size();
+	}
+
+}

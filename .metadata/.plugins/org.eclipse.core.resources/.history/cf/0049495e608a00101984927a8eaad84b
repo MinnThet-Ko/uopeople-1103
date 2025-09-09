@@ -1,0 +1,14 @@
+package discussion;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+
+public class WeekOneDiscussion {
+
+	public static void main(String[] args) {
+		BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+		int inputNumber = Integer.parseInt(reader.readLine());
+
+	}
+
+}

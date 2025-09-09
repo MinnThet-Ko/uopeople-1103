@@ -1,0 +1,28 @@
+package assignment;
+
+
+public class TextProcessorMenu extends MenuView{
+	
+
+	@Override
+	public void displayMenu() {
+		System.out.println("Choose an operation");
+		System.out.println("1. Count characters");
+		System.out.println("2. Count words");
+		System.out.println("3. Get most common character");
+		System.out.println("4. Get character frequency");
+		System.out.println("5. Get unique words");
+	}
+	
+	public void promptInputText() {
+		System.out.println("Enter input text:");
+	}
+	
+	public void promptInputCharacter() {
+		System.out.println("Enter target character:");
+	}
+
+	public void promptInputWord() {
+		System.out.println("Enter target word:");
+	}
+}

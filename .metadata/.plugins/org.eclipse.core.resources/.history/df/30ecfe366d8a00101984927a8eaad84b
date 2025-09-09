@@ -1,0 +1,9 @@
+package assignment;
+
+public interface TextProcessor {
+	
+	public int getCharacterCount(String inputText);
+	public int getWordCount(String inputText);
+	
+
+}

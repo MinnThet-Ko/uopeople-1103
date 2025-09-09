@@ -1,0 +1,8 @@
+package assignment;
+
+public abstract class MenuView {
+	
+	public void displayMenu();
+	public void 
+
+}
